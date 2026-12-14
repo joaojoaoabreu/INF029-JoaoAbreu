@@ -1,15 +1,16 @@
 #include <stdio.h>
-int quantas_vezes_aparece(int k, int n, int c){
-    if(k==0)return c;
-    if(k%10==n) return quantas_vezes_aparece(k/10, n, c+1);
-    return quantas_vezes_aparece(k/10, n, c);
+int calcula_mdc(int x, int y){
+    if(x==0) return y;
+    if(y==0) return x;
+    if(x>y) return calcula_mdc(y, x%y);
+    return calcula_mdc(y%x, x);
 }
 
 int main(){
-    puts("Insira um número inteiro qualquer, e em seguida um outro número de 0 a 9 para encontrar quantas vezes ele aparece no primeiro número:");
-    int k, n;
-    scanf("%d", &k);
-    scanf("%d", &n);
-    printf("O número %d aparece %d vezes no número %d.\n", n, quantas_vezes_aparece(k, n, 0), k);
+    puts("Digite 2 inteiros para saber qual seu máximo divisor comum:");
+    int x, y;
+    scanf("%d", &x);
+    scanf("%d", &y);
+    printf("O MDC de %d e %d é %d.\n", x, y, calcula_mdc(x, y));
     return 0;
 }
